@@ -1,6 +1,6 @@
 # Expense Tracker (Flutter)
 
-This Flutter app mirrors the React Native expense tracker in this repo: login/signup with token storage, session refresh, expense fetching, a home dashboard, profile view, and an SMS ingestion hook that forwards incoming messages to the backend.
+This Flutter app covers login/signup with token storage, session refresh, expense fetching, a home dashboard, profile view, and an SMS ingestion hook that forwards incoming messages to the backend.
 
 ## Setup
 
@@ -21,13 +21,13 @@ If omitted, it defaults to `http://localhost:8080`.
 - **SMS ingestion**  
   - `POST /v1/ds/message` (Bearer accessToken) `{ message }`
 
-## Feature Parity with the RN app
+## Features
 
 - Login/Signup screens reuse the same endpoints and store tokens via `shared_preferences`.
 - Session bootstrap: ping current access token, then attempt refresh before showing Login.
 - Home: top nav with profile avatar, circular spend gauge, static insight list, expenses fetched from the API with refresh control.
-- Profile: mock user details and settings list styled similarly to the RN mock.
-- SMS bridge: `SmsBridge` listens on the MethodChannel `expense_tracker_flutter_app/sms_bridge` for `onSmsReceived` calls and forwards the `messageBody/message/body` field to the API. Wire your native SMS listener to that channel plus `requestSmsPermission` to match the RN DeviceEventEmitter flow.
+- Profile: mock user details and settings list styled similarly to the mobile mock.
+- SMS bridge: `SmsBridge` listens on the MethodChannel `expense_tracker_flutter_app/sms_bridge` for `onSmsReceived` calls and forwards the `messageBody/message/body` field to the API. Wire your native SMS listener to that channel plus `requestSmsPermission` to deliver SMS messages into Dart.
 
 ## Notable Files
 
