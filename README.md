@@ -5,9 +5,7 @@ This Flutter app covers login/signup with token storage, session refresh, expens
 ## Setup
 
 1) From this folder run `flutter pub get` (already run once).  
-2) Launch with your API base set:  
-`flutter run --dart-define=SERVER_BASE_URL=https://your-api-host.com`  
-If omitted, it defaults to `http://localhost:8080`.
+2) Launch with `flutter run` (API base URL lives in `lib/constants.dart`).
 
 ## App Flow & API Expectations
 
